@@ -11,7 +11,7 @@
   "2": {
     "class_type": "LTXAVTextEncoderLoader",
     "inputs": {
-      "text_encoder": "comfy_gemma_3_12B_it.safetensors",
+      "text_encoder": "gemma_3_12B_it_fp4_mixed.safetensors",
       "model": "10Eros_v1-fp8mixed_learned.safetensors",
       "dtype": "default"
     }

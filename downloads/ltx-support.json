@@ -17,15 +17,8 @@
     {
       "method": "fs.download",
       "params": {
-        "uri": "https://huggingface.co/Kijai/LTX2.3_comfy/resolve/main/text_encoders/comfy_gemma_3_12B_it.safetensors",
+        "uri": "https://huggingface.co/Comfy-Org/ltx-2/resolve/main/split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
         "dir": "app/models/text_encoders"
-      }
-    },
-    {
-      "method": "fs.download",
-      "params": {
-        "uri": "https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-22b-dev.safetensors",
-        "dir": "app/models/checkpoints"
       }
     }
   ]
