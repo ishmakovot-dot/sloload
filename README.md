@@ -102,7 +102,7 @@ console.log(prompt_id);
 - 10S-Comfy-nodes (`LTXTiledSampler`, `LTXLatentAnchor`)
 - rgthree-comfy
 - comfyui-image-metadata-extension
-- ComfyUI-ZImagePowerNodes
+
 
 ## Troubleshooting
 

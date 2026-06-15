@@ -19,9 +19,7 @@ module.exports = {
           "git clone https://github.com/Lightricks/ComfyUI-LTXVideo",
           "git clone https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite",
           "git clone https://github.com/TenStrip/10S-Comfy-nodes.git 10S_Nodes",
-          "git clone https://github.com/rgthree/rgthree-comfy",
-          "git clone https://github.com/receyuki/comfyui-image-metadata-extension",
-          "git clone https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+          "git clone https://github.com/rgthree/rgthree-comfy"
         ],
         path: "app/custom_nodes"
       }
@@ -33,7 +31,7 @@ module.exports = {
         path: "app",
         message: [
           "uv pip install -r requirements.txt",
-          "uv pip install mediapipe"
+          "uv pip install mediapipe imageio-ffmpeg"
         ]
       }
     },
