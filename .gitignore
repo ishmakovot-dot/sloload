@@ -2,6 +2,7 @@ app/
 env/
 orch_env/
 logs/
+terminals/
 *.log
 .DS_Store
 Thumbs.db
