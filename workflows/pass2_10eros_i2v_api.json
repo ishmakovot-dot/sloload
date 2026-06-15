@@ -1,0 +1,196 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "10Eros_v1-fp8mixed_learned.safetensors"
+    },
+    "_meta": {
+      "title": "10Eros Checkpoint"
+    }
+  },
+  "2": {
+    "class_type": "LTXAVTextEncoderLoader",
+    "inputs": {
+      "text_encoder": "comfy_gemma_3_12B_it.safetensors",
+      "model": "10Eros_v1-fp8mixed_learned.safetensors",
+      "dtype": "default"
+    }
+  },
+  "3": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": ["1", 0],
+      "clip": ["2", 0],
+      "lora_name": "ltx-2.3-22b-distilled-lora-1.1_fro90_ceil32_condsafe.safetensors",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    }
+  },
+  "4": {
+    "class_type": "LTXLatentAnchor",
+    "inputs": {
+      "model": ["3", 0],
+      "sigmas": ["17", 0],
+      "strength": 0.1,
+      "cache_at_step": 3,
+      "similarity_threshold": 0.5,
+      "decay_with_distance": 0.0,
+      "bypass": false,
+      "advanced_mode": false
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "sloload_pass1_00001_.png"
+    },
+    "_meta": {
+      "title": "Pass2 Seed Image"
+    }
+  },
+  "6": {
+    "class_type": "LTXVPreprocess",
+    "inputs": {
+      "image": ["5", 0],
+      "img_compression": 18
+    }
+  },
+  "7": {
+    "class_type": "EmptyLTXVLatentVideo",
+    "inputs": {
+      "width": 384,
+      "height": 384,
+      "length": 49,
+      "batch_size": 1
+    }
+  },
+  "8": {
+    "class_type": "LTXVImgToVideoConditionOnly",
+    "inputs": {
+      "vae": ["1", 2],
+      "image": ["6", 0],
+      "latent": ["7", 0],
+      "strength": 0.7,
+      "bypass": false
+    }
+  },
+  "9": {
+    "class_type": "LTXVAudioVAELoader",
+    "inputs": {
+      "model": "10Eros_v1-fp8mixed_learned.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LTXVEmptyLatentAudio",
+    "inputs": {
+      "audio_vae": ["9", 0],
+      "frames_number": 49,
+      "frame_rate": 24,
+      "batch_size": 1
+    }
+  },
+  "11": {
+    "class_type": "LTXVConcatAVLatent",
+    "inputs": {
+      "video_latent": ["8", 0],
+      "audio_latent": ["10", 0]
+    }
+  },
+  "12": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["3", 1],
+      "text": "subtle natural motion, cinematic, highly consistent"
+    },
+    "_meta": {
+      "title": "Pass2 Motion Prompt"
+    }
+  },
+  "13": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["3", 1],
+      "text": "blurry, distorted, low quality"
+    },
+    "_meta": {
+      "title": "Pass2 Negative Prompt"
+    }
+  },
+  "14": {
+    "class_type": "LTXVConditioning",
+    "inputs": {
+      "positive": ["12", 0],
+      "negative": ["13", 0],
+      "frame_rate": 24.0
+    }
+  },
+  "15": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    },
+    "_meta": {
+      "title": "Pass2 RandomNoise"
+    }
+  },
+  "16": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler_ancestral_cfg_pp"
+    }
+  },
+  "17": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    }
+  },
+  "18": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": ["4", 0],
+      "positive": ["14", 0],
+      "negative": ["14", 1],
+      "cfg": 1.0
+    }
+  },
+  "19": {
+    "class_type": "LTXTiledSampler",
+    "inputs": {
+      "noise": ["15", 0],
+      "guider": ["18", 0],
+      "sampler": ["16", 0],
+      "sigmas": ["17", 0],
+      "latent_image": ["11", 0],
+      "tile_axis": "height",
+      "num_tiles": 2,
+      "tile_overlap": 8,
+      "bypass_tiling": true
+    }
+  },
+  "20": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": ["19", 0]
+    }
+  },
+  "21": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["20", 0],
+      "vae": ["1", 2]
+    }
+  },
+  "22": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": ["21", 0],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "sloload_video",
+      "format": "video/h264-mp4",
+      "pingpong": false,
+      "save_output": true
+    }
+  }
+}

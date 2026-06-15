@@ -1,0 +1,7 @@
+app/
+env/
+orch_env/
+logs/
+*.log
+.DS_Store
+Thumbs.db
